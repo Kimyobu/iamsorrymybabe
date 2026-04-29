@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
@@ -9,401 +8,479 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-```
-:root {
-  --rose: #e8637a;
-  --blush: #f4a7b5;
-  --cream: #fdf6f0;
-  --warm: #f9ede8;
-  --deep: #8b1a33;
-  --soft: #c9849a;
-  --gold: #d4a85a;
-  --green: #5a8a6a;
-  --leaf: #7db897;
-}
+    :root {
+      --rose: #e8637a;
+      --blush: #f4a7b5;
+      --cream: #fdf6f0;
+      --warm: #f9ede8;
+      --deep: #8b1a33;
+      --soft: #c9849a;
+      --gold: #d4a85a;
+      --green: #5a8a6a;
+      --leaf: #7db897;
+    }
 
-body {
-  background: #17191c;
-  font-family: 'Sarabun', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E💕%3C/text%3E%3C/svg%3E") 12 12, auto;
-}
+    body {
+      background: #17191c;
+      font-family: 'Sarabun', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E💕%3C/text%3E%3C/svg%3E") 12 12, auto;
+    }
 
-/* Petals falling */
-.petal-container {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
+    .petal-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-.petal {
-  position: absolute;
-  top: -40px;
-  width: 14px; height: 18px;
-  background: radial-gradient(ellipse at 40% 30%, #f9cdd6, var(--blush));
-  border-radius: 80% 0 55% 0;
-  opacity: 0.7;
-  animation: fall linear infinite;
-}
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px; height: 18px;
+      background: radial-gradient(ellipse at 40% 30%, #f9cdd6, var(--blush));
+      border-radius: 80% 0 55% 0;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
 
-@keyframes fall {
-  0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
-  50%  { transform: translateY(50vh) rotate(180deg) translateX(30px); }
-  100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
-}
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(30px); }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
 
-/* Hero */
-.hero {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-}
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
 
-/* Bouquet */
-.bouquet {
-  width: 260px;
-  height: 340px;
-  position: relative;
-  margin-bottom: 20px;
-  animation: float 3s ease-in-out infinite;
-}
+    .bouquet {
+      width: 260px;
+      height: 340px;
+      position: relative;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(-1deg); }
-  50%       { transform: translateY(-14px) rotate(1deg); }
-}
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50%       { transform: translateY(-14px) rotate(1deg); }
+    }
 
-.bouquet svg {
-  width: 100%; height: 100%;
-  filter: drop-shadow(0 20px 40px rgba(232,99,122,0.25));
-}
+    .bouquet svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 20px 40px rgba(232,99,122,0.25));
+    }
 
-/* Card */
-.card {
-  background: #fff;
-  border-radius: 32px;
-  padding: 48px 40px 40px;
-  max-width: 480px;
-  width: 100%;
-  box-shadow: 0 8px 60px rgba(180,80,100,0.12);
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  animation: cardIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-  border: 1.5px solid rgba(244,167,181,0.3);
-}
+    .card {
+      background: #fff;
+      border-radius: 32px;
+      padding: 48px 40px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 60px rgba(180,80,100,0.12);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: cardIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+      border: 1.5px solid rgba(244,167,181,0.3);
+    }
 
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(40px) scale(0.95); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 32px;
-  background: linear-gradient(135deg, rgba(249,237,232,0.6) 0%, transparent 60%);
-  pointer-events: none;
-}
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(249,237,232,0.6) 0%, transparent 60%);
+      pointer-events: none;
+    }
 
-.emoji-top {
-  font-size: 36px;
-  margin-bottom: 12px;
-  animation: heartbeat 1.5s ease-in-out infinite;
-}
+    .emoji-top {
+      font-size: 36px;
+      margin-bottom: 12px;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  20%       { transform: scale(1.2); }
-  40%       { transform: scale(0.95); }
-  60%       { transform: scale(1.1); }
-}
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      20%       { transform: scale(1.2); }
+      40%       { transform: scale(0.95); }
+      60%       { transform: scale(1.1); }
+    }
 
-.tag {
-  display: inline-block;
-  background: linear-gradient(90deg, var(--blush), var(--rose));
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  padding: 6px 18px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-}
+    .tag {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--blush), var(--rose));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: clamp(28px, 6vw, 42px);
-  color: var(--deep);
-  line-height: 1.2;
-  margin-bottom: 24px;
-}
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(28px, 6vw, 42px);
+      color: var(--deep);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
 
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 auto 24px;
-  width: 80%;
-}
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 24px;
+      width: 80%;
+    }
 
-.divider::before, .divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--blush), transparent);
-}
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blush), transparent);
+    }
 
-.divider span { font-size: 18px; }
+    .divider span { font-size: 18px; }
 
-.message {
-  color: #555;
-  font-size: 16px;
-  line-height: 1.9;
-  font-weight: 300;
-  margin-bottom: 32px;
-}
+    .message {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
 
-.message strong {
-  color: var(--deep);
-  font-weight: 600;
-}
+    .message strong {
+      color: var(--deep);
+      font-weight: 600;
+    }
 
-/* Interactive reveal */
-.reveal-btn {
-  background: linear-gradient(135deg, var(--rose), var(--deep));
-  color: #000000;
-  border: none;
-  border-radius: 50px;
-  padding: 16px 40px;
-  font-size: 16px;
-  font-family: 'Sarabun', sans-serif;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 8px 24px rgba(232,99,122,0.35);
-  margin-bottom: 16px;
-}
+    .reveal-btn {
+      background: linear-gradient(135deg, var(--rose), var(--deep));
+      color: #000000;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 40px;
+      font-size: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(232,99,122,0.35);
+      margin-bottom: 16px;
+    }
 
-.reveal-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 12px 32px rgba(232,99,122,0.45);
-}
+    .reveal-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(232,99,122,0.45);
+    }
 
-.reveal-btn:active { transform: scale(0.97); }
+    .reveal-btn:active { transform: scale(0.97); }
 
-.hidden-msg {
-  display: none;
-  background: linear-gradient(135deg, var(--warm), #fff);
-  border-radius: 20px;
-  padding: 24px;
-  margin-top: 20px;
-  border: 1px solid rgba(244,167,181,0.4);
-  animation: fadeIn 0.6s ease;
-}
+    .hidden-msg {
+      display: none;
+      background: linear-gradient(135deg, var(--warm), #fff);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 20px;
+      border: 1px solid rgba(244,167,181,0.4);
+      animation: fadeIn 0.6s ease;
+    }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to   { opacity: 1; transform: scale(1); }
-}
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
 
-.hidden-msg p {
-  font-size: 17px;
-  color: var(--deep);
-  line-height: 1.9;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-}
+    .hidden-msg p {
+      font-size: 17px;
+      color: var(--deep);
+      line-height: 1.9;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
 
-.hearts-row {
-  font-size: 22px;
-  margin-top: 14px;
-  letter-spacing: 6px;
-}
+    /* ====== NATTO SURPRISE ====== */
+    .natto-line {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      border-bottom: 2px dashed var(--rose);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
 
-/* Confetti burst */
-.confetti-container {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 999;
-}
+    .natto-line:hover { color: var(--rose); }
 
-.conf {
-  position: absolute;
-  width: 10px; height: 10px;
-  border-radius: 2px;
-  animation: confFall 2.5s ease-out forwards;
-}
+    /* Popup box */
+    .natto-popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23,25,28,0.75);
+      backdrop-filter: blur(6px);
+    }
 
-@keyframes confFall {
-  0%   { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
-  100% { transform: translateY(90vh) rotate(720deg) scale(0.3); opacity: 0; }
-}
+    .natto-popup.show { display: flex; }
 
-.footer-note {
-  margin-top: 28px;
-  font-size: 13px;
-  color: #aaa;
-  font-style: italic;
-}
-```
+    .natto-box {
+      background: #fff;
+      border-radius: 28px;
+      padding: 40px 36px 32px;
+      max-width: 340px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 24px 80px rgba(232,99,122,0.3);
+      border: 2px solid rgba(244,167,181,0.4);
+    }
 
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .natto-emoji {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 12px;
+      animation: spinBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes spinBounce {
+      0%   { transform: scale(0) rotate(-180deg); }
+      70%  { transform: scale(1.2) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .natto-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+
+    .natto-desc {
+      font-size: 15px;
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .natto-close {
+      background: linear-gradient(135deg, var(--rose), var(--deep));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-size: 15px;
+      font-family: 'Sarabun', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(232,99,122,0.35);
+    }
+
+    .natto-close:hover { transform: translateY(-2px) scale(1.04); }
+
+    /* floating natto around popup */
+    .natto-float {
+      position: absolute;
+      font-size: 28px;
+      animation: floatAround 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatAround {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50%       { transform: translateY(-10px) rotate(5deg); }
+    }
+    /* ============================== */
+
+    .hearts-row {
+      font-size: 22px;
+      margin-top: 14px;
+      letter-spacing: 6px;
+    }
+
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .conf {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      animation: confFall 2.5s ease-out forwards;
+    }
+
+    @keyframes confFall {
+      0%   { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+      100% { transform: translateY(90vh) rotate(720deg) scale(0.3); opacity: 0; }
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #aaa;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
 
-<!-- Falling petals -->
-
 <div class="petal-container" id="petals"></div>
 <div class="confetti-container" id="confetti"></div>
 
+<!-- Natto Surprise Popup -->
+<div class="natto-popup" id="nattoPopup" onclick="closeNatto(event)">
+  <div class="natto-box" id="nattoBox">
+    <span class="natto-float" style="top:-20px;left:-10px;animation-delay:0s">🍱</span>
+    <span class="natto-float" style="top:-20px;right:-10px;animation-delay:0.4s">✨</span>
+    <span class="natto-float" style="bottom:-10px;left:10px;animation-delay:0.8s">💕</span>
+    <span class="natto-float" style="bottom:-10px;right:10px;animation-delay:0.2s">🌸</span>
+
+    <span class="natto-emoji">🫘</span>
+    <div class="natto-title">สัญญาว่าจะซื้อให้นะคะ</div>
+    <p class="natto-desc">
+      นัตโตะของโปรดของหนู<br/>
+      เค้าจะซื้อให้เลย 🛒<br/>
+      <strong style="color:var(--deep)">บอกเค้าได้เลยนะคะ 💗</strong>
+    </p>
+    <button class="natto-close" onclick="closeNatto()">โอเคนะคะ😊</button>
+  </div>
+</div>
+
 <div class="hero">
-
-  <!-- Bouquet SVG -->
-
   <div class="bouquet">
     <svg viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
-      <!-- Wrapper paper -->
       <polygon points="80,300 180,300 220,200 40,200" fill="#f9e4d4" stroke="#e8c4a8" stroke-width="1.5"/>
       <polygon points="90,300 170,300 195,220 65,220" fill="#fdf0e6" opacity="0.7"/>
-
-```
-  <!-- Stems -->
-  <line x1="130" y1="290" x2="115" y2="170" stroke="#5a8a6a" stroke-width="3" stroke-linecap="round"/>
-  <line x1="130" y1="290" x2="145" y2="160" stroke="#5a8a6a" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="130" y1="285" x2="100" y2="165" stroke="#7db897" stroke-width="2" stroke-linecap="round"/>
-  <line x1="130" y1="285" x2="160" y2="155" stroke="#7db897" stroke-width="2" stroke-linecap="round"/>
-  <line x1="125" y1="285" x2="88"  y2="185" stroke="#5a8a6a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="135" y1="285" x2="172" y2="178" stroke="#5a8a6a" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- Leaves -->
-  <ellipse cx="108" cy="215" rx="14" ry="7" fill="#7db897" transform="rotate(-30,108,215)"/>
-  <ellipse cx="153" cy="205" rx="13" ry="6" fill="#5a8a6a" transform="rotate(25,153,205)"/>
-  <ellipse cx="96"  cy="188" rx="11" ry="5" fill="#7db897" transform="rotate(-20,96,188)"/>
-  <ellipse cx="165" cy="185" rx="11" ry="5" fill="#5a8a6a" transform="rotate(15,165,185)"/>
-
-  <!-- Roses -->
-  <!-- Rose 1 (center big) -->
-  <g transform="translate(115,138)">
-    <circle cx="0" cy="0" r="22" fill="#e8637a"/>
-    <ellipse cx="-8" cy="-6" rx="14" ry="11" fill="#f08090"/>
-    <ellipse cx="8"  cy="-4" rx="13" ry="10" fill="#e05070"/>
-    <ellipse cx="0"  cy="8"  rx="12" ry="9"  fill="#f08090"/>
-    <ellipse cx="-4" cy="2"  rx="10" ry="8"  fill="#f9a8b5"/>
-    <circle  cx="0"  cy="0"  r="6"   fill="#c8394a"/>
-    <circle  cx="0"  cy="0"  r="3"   fill="#a02030"/>
-  </g>
-
-  <!-- Rose 2 -->
-  <g transform="translate(148,130)">
-    <circle cx="0" cy="0" r="18" fill="#d94060"/>
-    <ellipse cx="-6" cy="-5" rx="12" ry="9" fill="#e86070"/>
-    <ellipse cx="6"  cy="-3" rx="11" ry="8" fill="#c03050"/>
-    <ellipse cx="0"  cy="7"  rx="10" ry="8" fill="#e86070"/>
-    <ellipse cx="-3" cy="1"  rx="8"  ry="7" fill="#f4a0b0"/>
-    <circle  cx="0"  cy="0"  r="5"  fill="#a02030"/>
-  </g>
-
-  <!-- Rose 3 -->
-  <g transform="translate(100,148)">
-    <circle cx="0" cy="0" r="16" fill="#f4748a"/>
-    <ellipse cx="-5" cy="-4" rx="11" ry="8" fill="#f9a0b0"/>
-    <ellipse cx="5"  cy="-3" rx="10" ry="7" fill="#e86080"/>
-    <ellipse cx="0"  cy="6"  rx="9"  ry="7" fill="#f9a0b0"/>
-    <ellipse cx="-2" cy="1"  rx="7"  ry="6" fill="#fcc0cc"/>
-    <circle  cx="0"  cy="0"  r="4"  fill="#c05060"/>
-  </g>
-
-  <!-- Rose 4 -->
-  <g transform="translate(163,155)">
-    <circle cx="0" cy="0" r="15" fill="#c83050"/>
-    <ellipse cx="-5" cy="-4" rx="10" ry="8" fill="#e06070"/>
-    <ellipse cx="5"  cy="-3" rx="9"  ry="7" fill="#b02040"/>
-    <ellipse cx="0"  cy="6"  rx="8"  ry="6" fill="#e06070"/>
-    <circle  cx="0"  cy="0"  r="4"  fill="#901830"/>
-  </g>
-
-  <!-- Small buds -->
-  <g transform="translate(88,162)">
-    <ellipse cx="0" cy="0" rx="8" ry="11" fill="#f08898"/>
-    <ellipse cx="0" cy="-4" rx="6" ry="7" fill="#f4a8b5"/>
-  </g>
-  <g transform="translate(173,170)">
-    <ellipse cx="0" cy="0" rx="7" ry="10" fill="#d94060"/>
-    <ellipse cx="0" cy="-3" rx="5" ry="6" fill="#e87080"/>
-  </g>
-
-  <!-- Ribbon bow -->
-  <path d="M100,300 Q115,270 130,280 Q145,270 160,300" fill="none" stroke="#f4a7b5" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="130" cy="280" r="6" fill="#e8637a"/>
-
-  <!-- Sparkles -->
-  <text x="55"  y="145" font-size="18" opacity="0.8" style="animation:none">✨</text>
-  <text x="195" y="140" font-size="14" opacity="0.7">💫</text>
-  <text x="70"  y="125" font-size="12" opacity="0.6">⭐</text>
-</svg>
-```
-
+      <line x1="130" y1="290" x2="115" y2="170" stroke="#5a8a6a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="130" y1="290" x2="145" y2="160" stroke="#5a8a6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="130" y1="285" x2="100" y2="165" stroke="#7db897" stroke-width="2" stroke-linecap="round"/>
+      <line x1="130" y1="285" x2="160" y2="155" stroke="#7db897" stroke-width="2" stroke-linecap="round"/>
+      <line x1="125" y1="285" x2="88"  y2="185" stroke="#5a8a6a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="135" y1="285" x2="172" y2="178" stroke="#5a8a6a" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="108" cy="215" rx="14" ry="7" fill="#7db897" transform="rotate(-30,108,215)"/>
+      <ellipse cx="153" cy="205" rx="13" ry="6" fill="#5a8a6a" transform="rotate(25,153,205)"/>
+      <ellipse cx="96"  cy="188" rx="11" ry="5" fill="#7db897" transform="rotate(-20,96,188)"/>
+      <ellipse cx="165" cy="185" rx="11" ry="5" fill="#5a8a6a" transform="rotate(15,165,185)"/>
+      <g transform="translate(115,138)">
+        <circle cx="0" cy="0" r="22" fill="#e8637a"/>
+        <ellipse cx="-8" cy="-6" rx="14" ry="11" fill="#f08090"/>
+        <ellipse cx="8"  cy="-4" rx="13" ry="10" fill="#e05070"/>
+        <ellipse cx="0"  cy="8"  rx="12" ry="9"  fill="#f08090"/>
+        <ellipse cx="-4" cy="2"  rx="10" ry="8"  fill="#f9a8b5"/>
+        <circle  cx="0"  cy="0"  r="6"   fill="#c8394a"/>
+        <circle  cx="0"  cy="0"  r="3"   fill="#a02030"/>
+      </g>
+      <g transform="translate(148,130)">
+        <circle cx="0" cy="0" r="18" fill="#d94060"/>
+        <ellipse cx="-6" cy="-5" rx="12" ry="9" fill="#e86070"/>
+        <ellipse cx="6"  cy="-3" rx="11" ry="8" fill="#c03050"/>
+        <ellipse cx="0"  cy="7"  rx="10" ry="8" fill="#e86070"/>
+        <ellipse cx="-3" cy="1"  rx="8"  ry="7" fill="#f4a0b0"/>
+        <circle  cx="0"  cy="0"  r="5"  fill="#a02030"/>
+      </g>
+      <g transform="translate(100,148)">
+        <circle cx="0" cy="0" r="16" fill="#f4748a"/>
+        <ellipse cx="-5" cy="-4" rx="11" ry="8" fill="#f9a0b0"/>
+        <ellipse cx="5"  cy="-3" rx="10" ry="7" fill="#e86080"/>
+        <ellipse cx="0"  cy="6"  rx="9"  ry="7" fill="#f9a0b0"/>
+        <ellipse cx="-2" cy="1"  rx="7"  ry="6" fill="#fcc0cc"/>
+        <circle  cx="0"  cy="0"  r="4"  fill="#c05060"/>
+      </g>
+      <g transform="translate(163,155)">
+        <circle cx="0" cy="0" r="15" fill="#c83050"/>
+        <ellipse cx="-5" cy="-4" rx="10" ry="8" fill="#e06070"/>
+        <ellipse cx="5"  cy="-3" rx="9"  ry="7" fill="#b02040"/>
+        <ellipse cx="0"  cy="6"  rx="8"  ry="6" fill="#e06070"/>
+        <circle  cx="0"  cy="0"  r="4"  fill="#901830"/>
+      </g>
+      <g transform="translate(88,162)">
+        <ellipse cx="0" cy="0" rx="8" ry="11" fill="#f08898"/>
+        <ellipse cx="0" cy="-4" rx="6" ry="7" fill="#f4a8b5"/>
+      </g>
+      <g transform="translate(173,170)">
+        <ellipse cx="0" cy="0" rx="7" ry="10" fill="#d94060"/>
+        <ellipse cx="0" cy="-3" rx="5" ry="6" fill="#e87080"/>
+      </g>
+      <path d="M100,300 Q115,270 130,280 Q145,270 160,300" fill="none" stroke="#f4a7b5" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="130" cy="280" r="6" fill="#e8637a"/>
+      <text x="55"  y="145" font-size="18" opacity="0.8">✨</text>
+      <text x="195" y="140" font-size="14" opacity="0.7">💫</text>
+      <text x="70"  y="125" font-size="12" opacity="0.6">⭐</text>
+    </svg>
   </div>
-
-  <!-- Card -->
 
   <div class="card">
     <div class="emoji-top">💗</div>
     <div class="tag">จากใจถึงใจ</div>
     <h1>ขอโทษนะที่รัก</h1>
 
-```
-<div class="divider"><span>🌹</span></div>
+    <div class="divider"><span>🌹</span></div>
 
-<p class="message">
-เค้ารู้ว่าเค้าทำให้หนูเจ็บปวด<br/>
-  และเค้าเสียใจมาก<br/><br/>
-  <strong>ดอกไม้ช่อนี้</strong> เค้าส่งมาพร้อมความรัก<br/>
-  และคำขอโทษจากหัวใจของเค้า<br/><br/>
-  หนูสำคัญสำหรับเค้ามากกว่าอะไรทั้งนั้น 🌸
-</p>
+    <p class="message">
+      เค้ารู้ว่าเค้าทำให้หนูเจ็บปวด<br/>
+      และเค้าเสียใจมาก<br/><br/>
+      <strong>ดอกไม้ช่อนี้</strong> เค้าส่งมาพร้อมความรัก<br/>
+      และคำขอโทษจากหัวใจของเค้า<br/><br/>
+      หนูสำคัญสำหรับเค้ามากกว่าอะไรทั้งนั้น 🌸
+    </p>
 
-<button class="reveal-btn" onclick="revealMessage()">
-  💌 เปิดดูความในใจ
-</button>
+    <button class="reveal-btn" onclick="revealMessage()">
+      💌 เปิดดูความในใจ
+    </button>
 
-<div class="hidden-msg" id="secretMsg">
-  <p>
-    "ไม่ว่าจะเกิดอะไรขึ้น<br/>
-    เค้าจะยังรักหนูอยู่เสมอ<br/>
-    ขอโทษที่ทำให้หนูเสียน้ำตา<br/>
-    เค้ารักหนูและขอโทษที่วันนี้เค้าทำได้ไม่ดี<br>
-    คืนดีกันนะคะคนสวยของเค้า<br>
-    เค้าจะซื้อนัตโตะให้ เอามะคับบอกเค้าเลยนะคะ<br>
-    เค้าจะทำให้ดีกว่านี้ เค้ารักหนูนะคะ"
-  </p>
-  <div class="hearts-row">💕 💗 💕</div>
-</div>
+    <div class="hidden-msg" id="secretMsg">
+      <p>
+        "ไม่ว่าจะเกิดอะไรขึ้น<br/>
+        เค้าจะยังรักหนูอยู่เสมอ<br/>
+        ขอโทษที่ทำให้หนูเสียน้ำตา<br/>
+        เค้ารักหนูและขอโทษที่วันนี้เค้าทำได้ไม่ดี<br/>
+        คืนดีกันนะคะคนสวยของเค้า<br/>
+        เค้าจะ<span class="natto-line" onclick="openNatto(event)">ซื้อนัตโตะให้</span> เอามะคับบอกเค้าเลยนะคะ<br/>
+        เค้าจะทำให้ดีกว่านี้ เค้ารักหนูนะคะ"
+      </p>
+      <div class="hearts-row">💕 💗 💕</div>
+    </div>
 
-<p class="footer-note">ส่งมาด้วยความรักและความจริงใจ 🌷</p>
-```
-
+    <p class="footer-note">ส่งมาด้วยความรักและความจริงใจ 🌷</p>
   </div>
-
 </div>
 
 <script>
-  // Generate falling petals
+  // Falling petals
   const container = document.getElementById('petals');
   for (let i = 0; i < 22; i++) {
     const p = document.createElement('div');
@@ -428,6 +505,55 @@ h1 {
       msg.style.display = 'block';
       fireConfetti();
     }
+  }
+
+  function openNatto(e) {
+    e.stopPropagation();
+    document.getElementById('nattoPopup').classList.add('show');
+    fireNattoConfetti();
+  }
+
+  function closeNatto(e) {
+    if (!e || e.target === document.getElementById('nattoPopup') || e.currentTarget === document.querySelector('.natto-close')) {
+      document.getElementById('nattoPopup').classList.remove('show');
+    }
+  }
+
+  function fireNattoConfetti() {
+    const colors = ['#e8637a','#f4a7b5','#d4a85a','#7db897','#f9cdd6','#ffe066'];
+    const conf = document.getElementById('confetti');
+    conf.innerHTML = '';
+    const emojis = ['🫘','🍱','💕','✨'];
+    for (let i = 0; i < 30; i++) {
+      if (i % 5 === 0) {
+        const em = document.createElement('div');
+        em.style.cssText = `
+          position:absolute;
+          font-size:${20+Math.random()*16}px;
+          left:${10+Math.random()*80}%;
+          top:${10+Math.random()*30}%;
+          animation: confFall ${2+Math.random()}s ease-out forwards;
+          animation-delay:${Math.random()*0.5}s;
+          pointer-events:none;
+        `;
+        em.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        conf.appendChild(em);
+      }
+      const c = document.createElement('div');
+      c.className = 'conf';
+      c.style.cssText = `
+        left: ${10 + Math.random() * 80}%;
+        top: ${10 + Math.random() * 30}%;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        width: ${6 + Math.random() * 8}px;
+        height: ${6 + Math.random() * 8}px;
+        animation-delay: ${Math.random() * 0.4}s;
+        animation-duration: ${2 + Math.random()}s;
+      `;
+      conf.appendChild(c);
+    }
+    setTimeout(() => conf.innerHTML = '', 3500);
   }
 
   function fireConfetti() {
